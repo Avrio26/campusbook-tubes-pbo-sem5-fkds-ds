@@ -57,7 +57,7 @@ function Invoke-ExpectHttpError {
             Headers     = $Headers
             ErrorAction = "Stop"
         }
-        if ($null -ne $Body) {
+        if (-not [string]::IsNullOrEmpty($Body)) {
             $params.ContentType = "application/json; charset=utf-8"
             $params.Body = $Body
         }
@@ -99,7 +99,7 @@ Write-Host "Server  : $baseUrl (docroot: $backendDir)`n"
 $phpProcess = $null
 try {
     $phpProcess = Start-Process -FilePath $PhpPath `
-        -ArgumentList @("-S", "127.0.0.1:$Port", "-t", $backendDir) `
+        -ArgumentList @("-S", "127.0.0.1:$Port", "-t", "`"$backendDir`"") `
         -PassThru -WindowStyle Hidden
 
     # Tunggu server PHP siap menerima permintaan
