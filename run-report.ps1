@@ -1,15 +1,15 @@
-$ErrorActionPreference = "Stop"
+﻿$ErrorActionPreference = "Stop"
 
 New-Item -ItemType Directory -Force -Path build/classes | Out-Null
 
-$sources = @(
-    "src/main/java/com/campusbook/model/*.java",
-    "src/main/java/com/campusbook/service/*.java",
-    "src/test/java/com/campusbook/report/ReportDemo.java"
-)
+# FacilityService memakai Gson dan tidak dibutuhkan demo ini, jadi dikecualikan.
+$sources = @()
+$sources += Get-ChildItem "src/main/java/com/campusbook/model/*.java" | ForEach-Object { $_.FullName }
+$sources += Get-ChildItem "src/main/java/com/campusbook/service/*.java" | Where-Object { $_.Name -ne "FacilityService.java" } | ForEach-Object { $_.FullName }
+$sources += (Resolve-Path "src/test/java/com/campusbook/report/ReportDemo.java").Path
 
 Write-Host "Mengompilasi model, service, dan ReportDemo (tanpa JavaFX)..." -ForegroundColor Cyan
-javac -d build/classes $sources
+javac -encoding UTF-8 -d build/classes $sources
 if ($LASTEXITCODE -ne 0) {
     exit $LASTEXITCODE
 }

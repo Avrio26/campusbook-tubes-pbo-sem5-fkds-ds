@@ -13,7 +13,7 @@
     // ---------------------------------------------------------
     // Konstanta
     // ---------------------------------------------------------
-    const STORE_KEY = 'campusbook.demo.v2';
+    const STORE_KEY = 'campusbook.demo.v4';
     const SESSION_KEY = 'campusbook.session';
     const REMEMBER_KEY = 'campusbook.rememberEmail';
 
@@ -43,7 +43,7 @@
     const ALL_VIEWS = ['jadwal', 'pengajuan', 'antrean', 'fasilitas', 'akun'];
 
     const STATUS_LABEL = { PENDING: 'Menunggu', APPROVED: 'Disetujui', REJECTED: 'Ditolak', CANCELLED: 'Dibatalkan' };
-    const FACILITY_TYPES = ['Ruang Kelas', 'Ruang Diskusi', 'Laboratorium', 'Aula'];
+    const FACILITY_TYPES = ['Laboratorium', 'Aula', 'Ruang Rapat', 'Co-Working Space', 'Studio', 'Area Terbuka', 'Ruang Kelas'];
     const REJECT_PRESETS = [
         'Jadwal bentrok dengan kegiatan lain',
         'Jumlah peserta melebihi kapasitas ruang',
@@ -155,25 +155,122 @@
 
         return {
             facilities: [
-                { id: 1, name: 'Lab Rekayasa Perangkat Lunak', code: 'INF-201', building: 'Gedung Informatika Lt. 2', type: 'Laboratorium', capacity: 40, active: true, note: '' },
-                { id: 2, name: 'Lab Jaringan Komputer', code: 'INF-305', building: 'Gedung Informatika Lt. 3', type: 'Laboratorium', capacity: 35, active: false, note: 'Penggantian perangkat switch' },
-                { id: 3, name: 'Ruang Diskusi B-204', code: 'B-204', building: 'Gedung B Lt. 2', type: 'Ruang Diskusi', capacity: 12, active: true, note: '' },
-                { id: 4, name: 'Ruang Diskusi B-206', code: 'B-206', building: 'Gedung B Lt. 2', type: 'Ruang Diskusi', capacity: 12, active: true, note: '' },
-                { id: 5, name: 'Ruang Kelas C-101', code: 'C-101', building: 'Gedung C Lt. 1', type: 'Ruang Kelas', capacity: 60, active: true, note: '' },
-                { id: 6, name: 'Aula Serbaguna', code: 'AULA-3', building: 'Gedung Rektorat Lt. 3', type: 'Aula', capacity: 200, active: true, note: '' }
+                // Aula, Co-Working, Studio & Area Terbuka (Gedung A Utama)
+                { id: 1, name: 'Aula (G.21)', code: 'G.21', building: 'Gedung A Lantai Dasar', type: 'Aula', capacity: 250, active: true, note: '' },
+                { id: 13, name: 'Co-Working Space (EduCafe)', code: '3.14', building: 'Gedung A Lt. 3', type: 'Co-Working Space', capacity: 45, active: true, note: '' },
+                { id: 20, name: 'Studio (4.01)', code: '4.01', building: 'Gedung A Lt. 4', type: 'Studio', capacity: 25, active: true, note: '' },
+                { id: 8, name: 'Ruang Rapat Lt. 2 (2.30A)', code: '2.30A', building: 'Gedung A Lt. 2', type: 'Ruang Rapat', capacity: 20, active: true, note: '' },
+                { id: 9, name: 'Ruang Rapat Lt. 3 (3.09)', code: '3.09', building: 'Gedung A Lt. 3', type: 'Ruang Rapat', capacity: 24, active: true, note: '' },
+                { id: 10, name: 'Ruang Rapat Mini 3S (3.16)', code: '3.16', building: 'Gedung A Lt. 3', type: 'Ruang Rapat', capacity: 12, active: true, note: '' },
+                { id: 15, name: 'Ruang Rapat RG (3.04)', code: '3.04', building: 'Gedung A Lt. 3', type: 'Ruang Rapat', capacity: 15, active: true, note: '' },
+                { id: 40, name: 'Ruang Rapat Excellence', code: 'EXC-3', building: 'Gedung A Lt. 3', type: 'Ruang Rapat', capacity: 30, active: true, note: '' },
+                { id: 16, name: 'Lapangan Hybrid', code: 'LAP-HYB', building: 'Lantai Dasar', type: 'Area Terbuka', capacity: 100, active: true, note: '' },
+                { id: 17, name: 'Lapangan Utama', code: 'LAP-UTM', building: 'Lantai Dasar', type: 'Area Terbuka', capacity: 300, active: true, note: '' },
+                { id: 19, name: 'Area Gazebo Taman', code: 'GAZEBO', building: 'Lantai Dasar', type: 'Area Terbuka', capacity: 40, active: true, note: '' },
+
+                // Laboratorium & Ruang Penunjang (Gedung C SBS Lt. 1–5, Gedung A & B)
+                { id: 101, name: 'Lab LSCE (2.14)', code: '2.14', building: 'Gedung A Lt. 2', type: 'Laboratorium', capacity: 30, active: true, note: '' },
+                { id: 102, name: 'Lab Fisika', code: 'B-FIS', building: 'Gedung B', type: 'Laboratorium', capacity: 35, active: true, note: '' },
+                { id: 103, name: 'Ruang Inkubasi', code: 'B-INK', building: 'Gedung B', type: 'Co-Working Space', capacity: 25, active: true, note: '' },
+                { id: 104, name: 'PORSCE Lab', code: 'C-LAB-101', building: 'Gedung C SBS Lt. 1', type: 'Laboratorium', capacity: 36, active: true, note: '' },
+                { id: 105, name: 'ID Lab', code: 'C-LAB-102', building: 'Gedung C SBS Lt. 1', type: 'Laboratorium', capacity: 36, active: true, note: '' },
+                { id: 106, name: 'Ruang Diskusi Lab Lt. 1', code: 'C-LAB-102A', building: 'Gedung C SBS Lt. 1', type: 'Ruang Rapat', capacity: 12, active: true, note: '' },
+                { id: 107, name: 'Ruang Sidang Lab Lt. 1', code: 'C-LAB-103', building: 'Gedung C SBS Lt. 1', type: 'Ruang Rapat', capacity: 16, active: true, note: '' },
+                { id: 108, name: 'BOX Lab', code: 'C-LAB-104', building: 'Gedung C SBS Lt. 1', type: 'Laboratorium', capacity: 36, active: true, note: '' },
+                { id: 109, name: 'Language Lab', code: 'C-LAB-106', building: 'Gedung C SBS Lt. 1', type: 'Laboratorium', capacity: 36, active: true, note: '' },
+                { id: 110, name: 'CERGEST Lab', code: 'C-LAB-107', building: 'Gedung C SBS Lt. 1', type: 'Laboratorium', capacity: 32, active: true, note: '' },
+                { id: 111, name: 'Student Lounge 1', code: 'C-STL-01', building: 'Gedung C SBS Lt. 2', type: 'Co-Working Space', capacity: 30, active: true, note: '' },
+                { id: 112, name: 'Student Lounge 2', code: 'C-STL-02', building: 'Gedung C SBS Lt. 2', type: 'Co-Working Space', capacity: 30, active: true, note: '' },
+                { id: 113, name: 'COS(P) Lab', code: 'C-LAB-201', building: 'Gedung C SBS Lt. 2', type: 'Laboratorium', capacity: 36, active: true, note: '' },
+                { id: 114, name: 'BEE Lab', code: 'C-LAB-203', building: 'Gedung C SBS Lt. 2', type: 'Laboratorium', capacity: 36, active: true, note: '' },
+                { id: 115, name: 'MOSHEL Lab', code: 'C-LAB-204', building: 'Gedung C SBS Lt. 2', type: 'Laboratorium', capacity: 36, active: true, note: '' },
+                { id: 116, name: 'TOON Lab', code: 'C-LAB-205', building: 'Gedung C SBS Lt. 2', type: 'Laboratorium', capacity: 36, active: true, note: '' },
+                { id: 117, name: 'ENI Lab', code: 'C-LAB-301', building: 'Gedung C SBS Lt. 3', type: 'Laboratorium', capacity: 36, active: true, note: '' },
+                { id: 118, name: 'BEST Lab', code: 'C-LAB-303', building: 'Gedung C SBS Lt. 3', type: 'Laboratorium', capacity: 36, active: true, note: '' },
+                { id: 119, name: 'SE Lab', code: 'C-LAB-304', building: 'Gedung C SBS Lt. 3', type: 'Laboratorium', capacity: 40, active: true, note: '' },
+                { id: 120, name: 'INTEREST Lab', code: 'C-LAB-305', building: 'Gedung C SBS Lt. 3', type: 'Laboratorium', capacity: 36, active: true, note: '' },
+                { id: 121, name: 'SCOUT Lab', code: 'C-LAB-306', building: 'Gedung C SBS Lt. 3', type: 'Laboratorium', capacity: 36, active: true, note: '' },
+                { id: 122, name: 'APDEV Lab', code: 'C-LAB-401', building: 'Gedung C SBS Lt. 4', type: 'Laboratorium', capacity: 40, active: true, note: '' },
+                { id: 123, name: 'CYCLO Lab', code: 'C-LAB-403', building: 'Gedung C SBS Lt. 4', type: 'Laboratorium', capacity: 36, active: true, note: '' },
+                { id: 124, name: 'SWENG Lab', code: 'C-LAB-404', building: 'Gedung C SBS Lt. 4', type: 'Laboratorium', capacity: 40, active: true, note: '' },
+                { id: 125, name: 'C-PROG Lab', code: 'C-LAB-405', building: 'Gedung C SBS Lt. 4', type: 'Laboratorium', capacity: 40, active: true, note: '' },
+                { id: 126, name: 'Digital Lab', code: 'C-LAB-501', building: 'Gedung C SBS Lt. 5', type: 'Laboratorium', capacity: 40, active: true, note: '' },
+                { id: 127, name: 'Data Lab', code: 'C-LAB-503', building: 'Gedung C SBS Lt. 5', type: 'Laboratorium', capacity: 40, active: true, note: '' },
+                { id: 128, name: 'QBI Lab', code: 'C-LAB-504', building: 'Gedung C SBS Lt. 5', type: 'Laboratorium', capacity: 36, active: true, note: '' },
+                { id: 129, name: 'GIM Lab', code: 'C-LAB-505', building: 'Gedung C SBS Lt. 5', type: 'Laboratorium', capacity: 36, active: false, note: 'Pembaruan workstation & perangkat' },
+
+                // Ruang Kelas Gedung B
+                { id: 201, name: 'Ruang Kelas B-CLS-101', code: 'B-CLS-101', building: 'Gedung B', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 202, name: 'Ruang Kelas B-CLS-102', code: 'B-CLS-102', building: 'Gedung B', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 203, name: 'Ruang Kelas B-CLS-104', code: 'B-CLS-104', building: 'Gedung B', type: 'Ruang Kelas', capacity: 60, active: true, note: '' },
+                { id: 204, name: 'Ruang Kelas B-CLS-105', code: 'B-CLS-105', building: 'Gedung B', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 205, name: 'Ruang Kelas B-CLS-106', code: 'B-CLS-106', building: 'Gedung B', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+
+                // Ruang Kelas Gedung A Utama Lt. 1
+                { id: 301, name: 'Ruang Kelas (1.02)', code: '1.02', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 302, name: 'Ruang Kelas (1.03)', code: '1.03', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 303, name: 'Ruang Kelas (1.04)', code: '1.04', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 304, name: 'Ruang Kelas (1.05)', code: '1.05', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 305, name: 'Ruang Kelas (1.06)', code: '1.06', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 306, name: 'Ruang Kelas (1.07)', code: '1.07', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 307, name: 'Ruang Kelas (1.08)', code: '1.08', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 308, name: 'Ruang Kelas (1.09)', code: '1.09', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 309, name: 'Ruang Kelas (1.16)', code: '1.16', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 310, name: 'Ruang Kelas (1.17)', code: '1.17', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 311, name: 'Ruang Kelas (1.18)', code: '1.18', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 312, name: 'Ruang Kelas (1.19)', code: '1.19', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 313, name: 'Ruang Kelas (1.20)', code: '1.20', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 314, name: 'Ruang Kelas (1.21)', code: '1.21', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 315, name: 'Ruang Kelas (1.22)', code: '1.22', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 316, name: 'Ruang Kelas (1.27 B)', code: '1.27B', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 317, name: 'Ruang Kelas (A-1.06)', code: 'A-1.06', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 318, name: 'Ruang Kelas (A-1.07)', code: 'A-1.07', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 319, name: 'Ruang Kelas (B-1.05)', code: 'B-1.05', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 320, name: 'Ruang Kelas (B-1.06)', code: 'B-1.06', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 321, name: 'Ruang Kelas (B-1.07)', code: 'B-1.07', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 322, name: 'Ruang Kelas (B-1.08)', code: 'B-1.08', building: 'Gedung A Lt. 1', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+
+                // Ruang Kelas Gedung A Utama Lt. 2
+                { id: 26, name: 'Ruang Kelas (2.02)', code: '2.02', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 27, name: 'Ruang Kelas (2.03)', code: '2.03', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 28, name: 'Ruang Kelas (2.04)', code: '2.04', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 29, name: 'Ruang Kelas (2.05)', code: '2.05', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 30, name: 'Ruang Kelas (2.06)', code: '2.06', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 31, name: 'Ruang Kelas (2.07)', code: '2.07', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 32, name: 'Ruang Kelas (2.08)', code: '2.08', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 33, name: 'Ruang Kelas (2.09)', code: '2.09', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 24, name: 'Ruang Kelas (2.15)', code: '2.15', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 21, name: 'Ruang Kelas (2.16)', code: '2.16', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 22, name: 'Ruang Kelas (2.17)', code: '2.17', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 23, name: 'Ruang Kelas (2.18)', code: '2.18', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 25, name: 'Ruang Kelas (2.19)', code: '2.19', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 35, name: 'Ruang Kelas (2.20)', code: '2.20', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 36, name: 'Ruang Kelas (2.21)', code: '2.21', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 2, name: 'Ruang Kelas (2.23)', code: '2.23', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 3, name: 'Ruang Kelas (2.24)', code: '2.24', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 4, name: 'Ruang Kelas (2.25)', code: '2.25', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 5, name: 'Ruang Kelas (2.26)', code: '2.26', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 6, name: 'Ruang Kelas (2.27)', code: '2.27', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 7, name: 'Ruang Kelas (2.28)', code: '2.28', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 37, name: 'Ruang Kelas (2.32)', code: '2.32', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 38, name: 'Ruang Kelas (A-1.03)', code: 'A-1.03', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 39, name: 'Ruang Kelas (A-1.04)', code: 'A-1.04', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 12, name: 'Ruang Kelas (2.35)', code: '2.35', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' },
+                { id: 11, name: 'Ruang Kelas (2.36)', code: '2.36', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: false, note: 'Perawatan proyektor & AC' },
+                { id: 41, name: 'Ruang Kelas (2.37)', code: '2.37', building: 'Gedung A Lt. 2', type: 'Ruang Kelas', capacity: 40, active: true, note: '' }
             ],
             bookings: [
-                mk(1001, 1, 0, 8, 10, 'APPROVED', people.nadia, 'Praktikum pengganti Basis Data', 32, 50),
-                mk(1002, 3, 0, 13, 15, 'APPROVED', people.zahid, 'Rapat kelompok tugas besar PBO', 5, 30),
-                mk(1003, 5, 0, 18, 20, 'PENDING', people.raka, 'Kelas tambahan Kalkulus dari HIMA', 65, 6),
-                mk(1011, 6, 0, 15, 18, 'APPROVED', people.salsa, 'Rapat pleno BEM', 90, 70),
-                mk(1004, 6, 1, 9, 12, 'PENDING', people.zahid, 'Seminar kecil UKM Robotika', 120, 4),
-                mk(1005, 6, 1, 10, 13, 'PENDING', people.salsa, 'Gladi bersih wisuda fakultas', 180, 2),
-                mk(1006, 3, 1, 15, 17, 'APPROVED', people.raka, 'Diskusi persiapan lomba Gemastik', 6, 28),
-                mk(1007, 1, 2, 13, 16, 'PENDING', people.zahid, 'Latihan presentasi tugas besar', 6, 1),
-                mk(1009, 5, 3, 8, 11, 'APPROVED', people.nadia, 'Asistensi praktikum Struktur Data', 40, 40),
-                mk(1008, 4, -2, 9, 11, 'REJECTED', people.zahid, 'Belajar bersama persiapan UTS', 4, 72, 'Ruang dipakai ujian susulan program studi.'),
-                mk(1010, 4, -5, 13, 15, 'CANCELLED', people.zahid, 'Konsultasi proyek dengan dosen wali', 3, 140)
+                mk(1001, 1, 0, 8, 11, 'APPROVED', people.nadia, 'Kuliah Tamu Fakultas Informatika', 180, 50),
+                mk(1002, 13, 0, 13, 15, 'APPROVED', people.zahid, 'Rapat kelompok tugas besar PBO', 6, 30),
+                mk(1003, 8, 0, 18, 20, 'PENDING', people.raka, 'Rapat koordinasi HIMA & kepanitiaan', 25, 6),
+                mk(1011, 20, 0, 15, 18, 'APPROVED', people.salsa, 'Produksi konten video e-Learning', 12, 70),
+                mk(1004, 1, 1, 9, 12, 'PENDING', people.zahid, 'Seminar kecil UKM Robotika', 140, 4),
+                mk(1005, 1, 1, 10, 13, 'PENDING', people.salsa, 'Gladi bersih wisuda kampus', 220, 2),
+                mk(1006, 122, 1, 15, 17, 'APPROVED', people.raka, 'Praktikum tambahan APDEV Lab', 28, 28),
+                mk(1007, 124, 2, 13, 16, 'PENDING', people.zahid, 'Latihan presentasi tugas besar PBO', 10, 1),
+                mk(1009, 16, 3, 8, 11, 'APPROVED', people.nadia, 'Latihan futsal UKM Olahraga', 30, 40),
+                mk(1008, 9, -2, 9, 11, 'REJECTED', people.zahid, 'Belajar bersama persiapan UTS', 8, 72, 'Ruang dipakai rapat akreditasi prodi.'),
+                mk(1010, 127, -5, 13, 15, 'CANCELLED', people.zahid, 'Eksperimen dataset Data Lab', 4, 140)
             ]
         };
     }
@@ -207,11 +304,17 @@
     const state = {
         data: loadData(),
         session: loadSession(),
+        facilitiesRemote: false,
         view: null,
         scheduleDate: todayISO(),
+        scheduleQuery: '',
+        scheduleBuilding: 'ALL',
+        scheduleFloor: 'ALL',
         scheduleType: 'ALL',
         requestFilter: 'ALL',
         facilityQuery: '',
+        facilityBuilding: 'ALL',
+        facilityFloor: 'ALL',
         facilityType: 'ALL'
     };
 
@@ -231,6 +334,90 @@
     }
 
     const nextId = (list, min) => Math.max(min, ...list.map((x) => x.id)) + 1;
+
+    function parseBuildingGroup(building) {
+        const text = String(building || '').trim();
+        if (/^Gedung\s+A\b/i.test(text)) return 'Gedung A';
+        if (/^Gedung\s+B\b/i.test(text)) return 'Gedung B';
+        if (/^Gedung\s+C\b/i.test(text)) return 'Gedung C SBS';
+        if (/^Lantai\s+Dasar$/i.test(text)) return 'Area Luar';
+        return text || 'Lainnya';
+    }
+
+    function parseFloor(building) {
+        const text = String(building || '').trim();
+        if (/Lantai\s+Dasar/i.test(text)) return 'Lantai Dasar';
+        const m = text.match(/(?:Lt\.?|Lantai)\s*(\d+)/i);
+        if (m) return `Lantai ${m[1]}`;
+        if (/^Gedung\s+B\b/i.test(text)) return 'Lantai 1';
+        return '';
+    }
+
+    function buildingOptions() {
+        const order = ['Gedung A', 'Gedung B', 'Gedung C SBS', 'Area Luar'];
+        const found = [...new Set(state.data.facilities.map((f) => parseBuildingGroup(f.building)))];
+        return found.sort((a, b) => {
+            const ia = order.indexOf(a);
+            const ib = order.indexOf(b);
+            if (ia !== -1 && ib !== -1) return ia - ib;
+            if (ia !== -1) return -1;
+            if (ib !== -1) return 1;
+            return a.localeCompare(b);
+        });
+    }
+
+    function floorOptions(buildingFilter) {
+        const order = ['Lantai Dasar', 'Lantai 1', 'Lantai 2', 'Lantai 3', 'Lantai 4', 'Lantai 5'];
+        const found = [...new Set(state.data.facilities
+            .filter((f) => buildingFilter === 'ALL' || parseBuildingGroup(f.building) === buildingFilter)
+            .map((f) => parseFloor(f.building))
+            .filter(Boolean))];
+        return found.sort((a, b) => {
+            const ia = order.indexOf(a);
+            const ib = order.indexOf(b);
+            if (ia !== -1 && ib !== -1) return ia - ib;
+            return a.localeCompare(b);
+        });
+    }
+
+    function matchesFacilityFilter(f, { query, building, floor, type }) {
+        if (building !== 'ALL' && parseBuildingGroup(f.building) !== building) return false;
+        if (floor !== 'ALL' && parseFloor(f.building) !== floor) return false;
+        if (type !== 'ALL' && f.type !== type) return false;
+        const q = String(query || '').trim().toLowerCase();
+        if (q && !`${f.name} ${f.code} ${f.building} ${f.type}`.toLowerCase().includes(q)) return false;
+        return true;
+    }
+
+    async function syncFacilitiesFromApi() {
+        try {
+            const res = await fetch('api/facilities/index.php');
+            const type = res.headers.get('content-type') || '';
+            if (!res.ok || !type.includes('application/json')) return false;
+            const json = await res.json();
+            if (!json.success || !Array.isArray(json.data)) return false;
+
+            state.facilitiesRemote = true;
+            state.data.facilities = json.data.map((row) => {
+                if (row.type && !FACILITY_TYPES.includes(row.type)) FACILITY_TYPES.push(row.type);
+                return {
+                    id: Number(row.id),
+                    name: row.name,
+                    code: `F-${pad(row.id)}`,
+                    building: row.description || row.type,
+                    type: row.type,
+                    capacity: Number(row.capacity),
+                    active: Boolean(Number(row.active)),
+                    note: row.description || ''
+                };
+            });
+            if (state.session && $('#page')) renderPage();
+            return true;
+        } catch {
+            state.facilitiesRemote = false;
+            return false;
+        }
+    }
 
     function statusTag(status) {
         return `<span class="status s-${status.toLowerCase()}"><i></i>${STATUS_LABEL[status]}</span>`;
@@ -710,7 +897,6 @@
         const monday = addDays(base, -((base.getDay() + 6) % 7));
         const days = Array.from({ length: 7 }, (_, i) => isoDate(addDays(monday, i)));
         const live = state.data.bookings.filter(isLive);
-        const facilities = state.data.facilities.filter((f) => state.scheduleType === 'ALL' || f.type === state.scheduleType);
         const dayBookings = live.filter((b) => b.date === date);
 
         const now = new Date();
@@ -719,6 +905,11 @@
         const pct = (h) => ((h - OPEN_HOUR) / SPAN) * 100;
 
         const weekMonths = [...new Set(days.map((d) => { const x = parseDate(d); return `${MON_LONG[x.getMonth()]} ${x.getFullYear()}`; }))];
+        const buildings = buildingOptions();
+        const floors = floorOptions(state.scheduleBuilding);
+        if (state.scheduleFloor !== 'ALL' && !floors.includes(state.scheduleFloor)) {
+            state.scheduleFloor = 'ALL';
+        }
 
         const row = (f, index) => {
             const fb = dayBookings.filter((b) => b.facilityId === f.id).sort((a, b) => a.start - b.start || a.end - b.end);
@@ -768,7 +959,7 @@
                 <div class="tl-row ${f.active ? '' : 'inactive'}">
                     <div class="tl-room">
                         <strong title="${esc(f.name)}">${esc(f.name)}</strong>
-                        <span>${esc(f.code)} · ${f.capacity} orang</span>
+                        <span>${esc(f.code)} · ${esc(f.building)} · ${f.capacity} orang</span>
                     </div>
                     <div class="tl-track" style="min-height:${60 + (lanes - 1) * 46}px">${slots}${blocks}${off}${nowLine}</div>
                 </div>`;
@@ -802,10 +993,6 @@
                 <div class="sched-tools">
                     <span class="muted small month">${weekMonths.join(' – ')}</span>
                     ${date !== today ? '<button type="button" class="btn btn-sm" id="goToday">Hari ini</button>' : ''}
-                    <select class="input input-sm input-auto" id="typeFilter" aria-label="Jenis ruang">
-                        <option value="ALL">Semua jenis</option>
-                        ${FACILITY_TYPES.map((t) => `<option value="${t}" ${state.scheduleType === t ? 'selected' : ''}>${t}</option>`).join('')}
-                    </select>
                 </div>
             </div>
 
@@ -819,36 +1006,97 @@
                         <span><i class="lg-off"></i>Tidak tersedia</span>
                     </div>
                 </div>
+                <div class="toolbar">
+                    <input class="input input-sm search" id="schedQuery" type="search" placeholder="Cari nama atau kode ruang (cth. 2.23, APDEV)" value="${esc(state.scheduleQuery)}" aria-label="Cari ruang">
+                    <select class="input input-sm input-auto" id="schedBuilding" aria-label="Filter gedung">
+                        <option value="ALL">Semua gedung</option>
+                        ${buildings.map((b) => `<option value="${esc(b)}" ${state.scheduleBuilding === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}
+                    </select>
+                    <select class="input input-sm input-auto" id="schedFloor" aria-label="Filter lantai">
+                        <option value="ALL">Semua lantai</option>
+                        ${floors.map((fl) => `<option value="${esc(fl)}" ${state.scheduleFloor === fl ? 'selected' : ''}>${esc(fl)}</option>`).join('')}
+                    </select>
+                    <select class="input input-sm input-auto" id="typeFilter" aria-label="Jenis ruang">
+                        <option value="ALL">Semua jenis</option>
+                        ${FACILITY_TYPES.map((t) => `<option value="${esc(t)}" ${state.scheduleType === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+                    </select>
+                    <button type="button" class="btn btn-sm btn-ghost" id="schedReset" hidden>Reset</button>
+                    <span class="muted small toolbar-count" id="schedCount"></span>
+                </div>
                 <div class="tl">
                     <div class="tl-grid">
                         <div class="tl-head">
                             <div class="tl-head-label">Ruang</div>
                             <div class="tl-hours">${Array.from({ length: SPAN }, (_, i) => `<span style="left:${pct(OPEN_HOUR + i)}%">${pad(OPEN_HOUR + i)}</span>`).join('')}</div>
                         </div>
-                        ${facilities.length ? facilities.map(row).join('') : '<div class="empty"><strong>Tidak ada ruang</strong>Belum ada ruang untuk jenis ini.</div>'}
+                        <div id="tlRows"></div>
                     </div>
                 </div>
             </div>`;
+
+        function drawScheduleRows() {
+            const box = $('#tlRows', page);
+            if (!box) return;
+            const list = state.data.facilities.filter((f) => matchesFacilityFilter(f, {
+                query: state.scheduleQuery,
+                building: state.scheduleBuilding,
+                floor: state.scheduleFloor,
+                type: state.scheduleType
+            }));
+
+            const hasFilter = !!(state.scheduleQuery.trim()
+                || state.scheduleBuilding !== 'ALL'
+                || state.scheduleFloor !== 'ALL'
+                || state.scheduleType !== 'ALL');
+            $('#schedReset', page).hidden = !hasFilter;
+            $('#schedCount', page).textContent = `${list.length} dari ${state.data.facilities.length} ruang`;
+
+            box.innerHTML = list.length
+                ? list.map(row).join('')
+                : '<div class="empty"><strong>Tidak ada ruang yang cocok</strong>Ubah kata kunci, gedung, lantai, atau jenis ruang.</div>';
+
+            $$('.slot', box).forEach((s) => s.addEventListener('click', () => {
+                const facilityId = Number(s.dataset.fid);
+                const start = Number(s.dataset.hour);
+                let end = Math.min(start + 2, CLOSE_HOUR);
+                if (conflictsFor({ id: -1, facilityId, date, start, end }).length) end = start + 1;
+                openBookingForm({ facilityId, date, start, end });
+            }));
+
+            $$('[data-booking]', box).forEach((b) => b.addEventListener('click', () => openBookingDetail(Number(b.dataset.booking))));
+        }
 
         $$('.day', page).forEach((b) => b.addEventListener('click', () => { state.scheduleDate = b.dataset.date; renderPage(); }));
         $('#wkPrev').addEventListener('click', () => { state.scheduleDate = isoDate(addDays(base, -7)); renderPage(); });
         $('#wkNext').addEventListener('click', () => { state.scheduleDate = isoDate(addDays(base, 7)); renderPage(); });
         const goToday = $('#goToday');
         if (goToday) goToday.addEventListener('click', () => { state.scheduleDate = today; renderPage(); });
-        $('#typeFilter').addEventListener('change', (e) => { state.scheduleType = e.target.value; renderPage(); });
+
+        $('#schedQuery').addEventListener('input', (e) => { state.scheduleQuery = e.target.value; drawScheduleRows(); });
+        $('#schedBuilding').addEventListener('change', (e) => {
+            state.scheduleBuilding = e.target.value;
+            const validFloors = floorOptions(state.scheduleBuilding);
+            if (state.scheduleFloor !== 'ALL' && !validFloors.includes(state.scheduleFloor)) {
+                state.scheduleFloor = 'ALL';
+            }
+            const floorEl = $('#schedFloor');
+            floorEl.innerHTML = `<option value="ALL">Semua lantai</option>${validFloors.map((fl) => `<option value="${esc(fl)}" ${state.scheduleFloor === fl ? 'selected' : ''}>${esc(fl)}</option>`).join('')}`;
+            drawScheduleRows();
+        });
+        $('#schedFloor').addEventListener('change', (e) => { state.scheduleFloor = e.target.value; drawScheduleRows(); });
+        $('#typeFilter').addEventListener('change', (e) => { state.scheduleType = e.target.value; drawScheduleRows(); });
+        $('#schedReset').addEventListener('click', () => {
+            state.scheduleQuery = '';
+            state.scheduleBuilding = 'ALL';
+            state.scheduleFloor = 'ALL';
+            state.scheduleType = 'ALL';
+            renderPage();
+        });
 
         const newBtn = $('#schedNew');
         if (newBtn) newBtn.addEventListener('click', () => openBookingForm({ date: date >= today ? date : today }));
 
-        $$('.slot', page).forEach((s) => s.addEventListener('click', () => {
-            const facilityId = Number(s.dataset.fid);
-            const start = Number(s.dataset.hour);
-            let end = Math.min(start + 2, CLOSE_HOUR);
-            if (conflictsFor({ id: -1, facilityId, date, start, end }).length) end = start + 1;
-            openBookingForm({ facilityId, date, start, end });
-        }));
-
-        $$('[data-booking]', page).forEach((b) => b.addEventListener('click', () => openBookingDetail(Number(b.dataset.booking))));
+        drawScheduleRows();
     }
 
     // ---------------------------------------------------------
@@ -1350,6 +1598,12 @@
     // Kelola fasilitas (admin)
     // ---------------------------------------------------------
     function renderFacilities(page) {
+        const buildings = buildingOptions();
+        const floors = floorOptions(state.facilityBuilding);
+        if (state.facilityFloor !== 'ALL' && !floors.includes(state.facilityFloor)) {
+            state.facilityFloor = 'ALL';
+        }
+
         page.innerHTML = `
             <div class="page-head">
                 <div>
@@ -1361,10 +1615,19 @@
             <div class="panel">
                 <div class="toolbar">
                     <input class="input input-sm search" id="facQuery" type="search" placeholder="Cari nama, kode, atau gedung" value="${esc(state.facilityQuery)}" aria-label="Cari ruang">
+                    <select class="input input-sm input-auto" id="facBuilding" aria-label="Filter gedung">
+                        <option value="ALL">Semua gedung</option>
+                        ${buildings.map((b) => `<option value="${esc(b)}" ${state.facilityBuilding === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}
+                    </select>
+                    <select class="input input-sm input-auto" id="facFloor" aria-label="Filter lantai">
+                        <option value="ALL">Semua lantai</option>
+                        ${floors.map((fl) => `<option value="${esc(fl)}" ${state.facilityFloor === fl ? 'selected' : ''}>${esc(fl)}</option>`).join('')}
+                    </select>
                     <select class="input input-sm input-auto" id="facType" aria-label="Jenis ruang">
                         <option value="ALL">Semua jenis</option>
-                        ${FACILITY_TYPES.map((t) => `<option value="${t}" ${state.facilityType === t ? 'selected' : ''}>${t}</option>`).join('')}
+                        ${FACILITY_TYPES.map((t) => `<option value="${esc(t)}" ${state.facilityType === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
                     </select>
+                    <button type="button" class="btn btn-sm btn-ghost" id="facReset" hidden>Reset</button>
                     <span class="muted small toolbar-count" id="facCount"></span>
                 </div>
                 <div id="facTable"></div>
@@ -1372,19 +1635,46 @@
 
         $('#facNew').addEventListener('click', () => openFacilityForm(null));
         $('#facQuery').addEventListener('input', (e) => { state.facilityQuery = e.target.value; drawFacilityTable(); });
+        $('#facBuilding').addEventListener('change', (e) => {
+            state.facilityBuilding = e.target.value;
+            const validFloors = floorOptions(state.facilityBuilding);
+            if (state.facilityFloor !== 'ALL' && !validFloors.includes(state.facilityFloor)) {
+                state.facilityFloor = 'ALL';
+            }
+            const floorEl = $('#facFloor');
+            floorEl.innerHTML = `<option value="ALL">Semua lantai</option>${validFloors.map((fl) => `<option value="${esc(fl)}" ${state.facilityFloor === fl ? 'selected' : ''}>${esc(fl)}</option>`).join('')}`;
+            drawFacilityTable();
+        });
+        $('#facFloor').addEventListener('change', (e) => { state.facilityFloor = e.target.value; drawFacilityTable(); });
         $('#facType').addEventListener('change', (e) => { state.facilityType = e.target.value; drawFacilityTable(); });
+        $('#facReset').addEventListener('click', () => {
+            state.facilityQuery = '';
+            state.facilityBuilding = 'ALL';
+            state.facilityFloor = 'ALL';
+            state.facilityType = 'ALL';
+            renderPage();
+        });
         drawFacilityTable();
     }
 
     function drawFacilityTable() {
         const box = $('#facTable');
         if (!box) return;
-        const q = state.facilityQuery.trim().toLowerCase();
         const today = todayISO();
         const weekEnd = isoDate(addDays(new Date(), 6));
-        const list = state.data.facilities.filter((f) =>
-            (state.facilityType === 'ALL' || f.type === state.facilityType) &&
-            (!q || `${f.name} ${f.code} ${f.building}`.toLowerCase().includes(q)));
+        const list = state.data.facilities.filter((f) => matchesFacilityFilter(f, {
+            query: state.facilityQuery,
+            building: state.facilityBuilding,
+            floor: state.facilityFloor,
+            type: state.facilityType
+        }));
+
+        const hasFilter = !!(state.facilityQuery.trim()
+            || state.facilityBuilding !== 'ALL'
+            || state.facilityFloor !== 'ALL'
+            || state.facilityType !== 'ALL');
+        const resetBtn = $('#facReset');
+        if (resetBtn) resetBtn.hidden = !hasFilter;
 
         $('#facCount').textContent = `${list.length} dari ${state.data.facilities.length} ruang`;
 
@@ -1446,7 +1736,33 @@
                     if (!ok) { input.checked = true; return; }
                 }
             }
-            f.active = !f.active;
+            const nextActive = !f.active;
+            if (state.facilitiesRemote) {
+                try {
+                    const res = await fetch(`api/facilities/index.php?id=${f.id}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            name: f.name,
+                            type: f.type,
+                            capacity: f.capacity,
+                            active: nextActive,
+                            description: f.note || f.building
+                        })
+                    });
+                    const json = await res.json();
+                    if (!res.ok || !json.success) {
+                        input.checked = f.active;
+                        toast(json.message || 'Gagal memperbarui status fasilitas.');
+                        return;
+                    }
+                } catch {
+                    input.checked = f.active;
+                    toast('Gagal menghubungi API fasilitas.');
+                    return;
+                }
+            }
+            f.active = nextActive;
             saveData();
             drawFacilityTable();
             toast(`${f.name} ${f.active ? 'diaktifkan' : 'dinonaktifkan'}.`);
@@ -1509,7 +1825,7 @@
         };
         ['Name', 'Code', 'Cap', 'Building'].forEach((k) => field(k).addEventListener('input', () => setErr(k, '')));
 
-        $('#fcForm').addEventListener('submit', (e) => {
+        $('#fcForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const name = field('Name').value.trim();
             const code = field('Code').value.trim().toUpperCase();
@@ -1535,6 +1851,38 @@
                 note: field('Note').value.trim(),
                 active: field('Active').checked
             };
+
+            if (state.facilitiesRemote) {
+                try {
+                    const url = f ? `api/facilities/index.php?id=${f.id}` : 'api/facilities/index.php';
+                    const method = f ? 'PUT' : 'POST';
+                    const res = await fetch(url, {
+                        method,
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            name: values.name,
+                            type: values.type,
+                            capacity: values.capacity,
+                            active: values.active,
+                            description: values.note || values.building
+                        })
+                    });
+                    const json = await res.json();
+                    if (!res.ok || !json.success) {
+                        setErr('Name', json.message || 'Gagal menyimpan fasilitas.');
+                        field('Name').focus();
+                        return;
+                    }
+                    await syncFacilitiesFromApi();
+                    closeDrawer();
+                    renderPage();
+                    toast(f ? 'Perubahan ruang disimpan ke database.' : `${name} ditambahkan ke database.`);
+                    return;
+                } catch {
+                    toast('Gagal menghubungi API fasilitas.');
+                    return;
+                }
+            }
 
             if (f) Object.assign(f, values);
             else state.data.facilities.push({ id: nextId(state.data.facilities, 0), ...values });
@@ -1597,6 +1945,7 @@
                     <dl class="dl">
                         <dt>Masuk sejak</dt><dd>${stamp(state.session.loginAt)}</dd>
                         <dt>Autentikasi</dt><dd>${esc(state.session.source)}</dd>
+                        <dt>Data fasilitas</dt><dd>${state.facilitiesRemote ? 'Server PHP · MySQL' : 'Data demo lokal'}</dd>
                     </dl>
                     <div class="session-actions">
                         <button type="button" class="btn" id="acReset">Reset data demo</button>
@@ -1624,4 +1973,5 @@
     });
 
     route();
+    syncFacilitiesFromApi();
 })();
